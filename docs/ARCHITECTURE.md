@@ -83,3 +83,45 @@ InteriorLayout shares the atmosphere, wordmark, home link and introduction acros
 ## Metadata and branding
 
 BaseLayout resolves canonical and social URLs against Astro.site. The homepage supplies its introduction description and InteriorLayout uses each page’s subtitle. Keep public asset paths and preview dimensions in src/data/site.ts. The SVG uses Satoshi outlines and the ICO contains 16px and 32px renders. Regenerate the static social PNG when the identity, role, motto or palette changes.
+
+## HTTP security on Cloudflare Pages
+
+Build with `npm run build` and use `dist` as the Pages output directory. Run `cmp public/_headers dist/_headers` to verify that Astro copied [the policy](../public/_headers) unchanged. [Cloudflare Pages](https://developers.cloudflare.com/pages/configuration/headers/) parses this file at deployment. The `/*` path covers all static pages and assets. Keep delivery static and avoid edge features that inject scripts or rewrite these headers. Astro preview alone cannot verify Pages header processing.
+
+| Response header | Purpose and deployment checks |
+| --- | --- |
+| Content-Security-Policy | Enforce the resource restrictions below on each document. Check for duplicate policies and unexpected markup after deployment. |
+| X-Content-Type-Options | `nosniff` prevents MIME sniffing. Serve stylesheets as `text/css` and verify font and image types. |
+| X-Frame-Options | `DENY` blocks framing even by the same origin in older browsers. Keep it aligned with `frame-ancestors`. |
+| Referrer-Policy | `no-referrer` omits the Referer header on requests, including outbound profile links. |
+| Permissions-Policy | Empty allowlists disable camera, microphone, geolocation, screen capture, payment and USB access in supporting browsers. The portfolio needs none of these features. |
+| Strict-Transport-Security (deferred) | HSTS tells browsers to require HTTPS for future visits. Leave it unset until production TLS, certificate renewal and HTTP redirects are verified. Check for an existing edge policy before enabling it separately. Review all subdomains before considering subdomain coverage or preload. |
+
+### Content Security Policy
+
+The five generated documents use seven external CSS files in total. Keep Astro’s `inlineStylesheets: 'never'`. The [CSP directives](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy) reflect the built output.
+
+- `default-src 'none'` denies unspecified fetches, including frames, connections and media. Explicit `script-src 'none'` and `object-src 'none'` prohibit scripts and object embeds.
+- `style-src 'self'` allows the generated stylesheets, including cross-document View Transitions. Their only resource URL loads Satoshi WOFF2 under `font-src 'self'`.
+- `img-src 'self'` permits the SVG and ICO favicons and local images. Social metadata points crawlers to `https://lokeon.me/og.png`. Inline icons on the journey and contact pages use SVG shapes without scripts or inline styles. External profile and project links are ordinary navigations.
+- `base-uri 'none'` prevents URL rebasing, `frame-ancestors 'none'` prevents other documents from framing the site and `form-action 'none'` prevents all form submissions. These directives need explicit rules.
+
+After changing templates, assets or Astro versions, inspect every built HTML file and CSS URL again. Move any new inline styling to external CSS and investigate unexpected scripts before considering policy changes.
+
+### Production verification after deployment
+
+Run these GET checks from the matching build. Local header simulation cannot verify Cloudflare’s live responses.
+
+```sh
+curl -sS -D - -o /dev/null http://lokeon.me/
+for route in / /what-i-do/ /my-journey/ /what-i-build/ /find-me/ \
+  /favicon.svg /favicon.ico /og.png /fonts/Satoshi-Variable.woff2 dist/_astro/*.css
+do
+  printf '\n%s\n' "$route"
+  curl -fsS -D - -o /dev/null "https://lokeon.me${route#dist}" || exit 1
+done
+```
+
+1. Confirm HTTP redirects to HTTPS and each HTTPS request passes certificate validation and returns 200. Compare all five header values with `dist/_headers`. Investigate missing, duplicate or overridden headers, unexpected HSTS and incorrect content types.
+2. With browser caching disabled, open each route directly and navigate from home and back. Check the Network and Console panels for blocked resources, CSP violations, policy parsing errors and injected scripts. Confirm Satoshi renders and both favicons and the 1200 × 630 social image load.
+3. Check desktop and mobile layouts, journey disclosures, inline icons and native transitions in a supporting browser. Repeat with reduced motion enabled and confirm ordinary navigation still works.
