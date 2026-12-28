@@ -1,0 +1,22 @@
+---
+import { pillars, subtitle } from "../data/expertise";
+import { expertise } from "../data/home";
+import { site } from "../data/site";
+import InteriorLayout from "../layouts/InteriorLayout.astro";
+import "../styles/expertise.css";
+---
+
+<InteriorLayout destination={expertise} subtitle={subtitle}>
+	<div class="pillars">
+		{pillars.map(({ title, description, label, items }) => (
+			<section>
+				<h2>{title}</h2>
+				<p>{description}</p>
+				<p class="pillar-detail"><span>{label}:</span> {items.join(" · ")}</p>
+			</section>
+		))}
+	</div>
+	<p class="expertise-motto">
+		{site.motto.map((line) => <span>{line}</span>)}
+	</p>
+</InteriorLayout>

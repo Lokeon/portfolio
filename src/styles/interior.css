@@ -1,0 +1,48 @@
+.interior {
+	min-height: 100dvh;
+	padding: clamp(1rem, 4vh, 4rem) var(--gutter) clamp(4rem, 10vw, 10rem);
+}
+
+.interior header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-small);
+	flex-wrap: wrap;
+}
+
+.interior a {
+	padding-block: 0.75rem;
+	color: var(--text-secondary);
+	text-underline-offset: 0.3em;
+}
+
+.interior a:is(:hover, :focus-visible) {
+	color: var(--text-primary);
+}
+
+.interior-intro {
+	margin-block: clamp(4rem, 12svh, 10rem) clamp(3rem, 9svh, 8rem);
+}
+
+@media (min-width: 56rem) {
+	.interior-intro {
+		margin-block: clamp(3rem, 8svh, 7rem) clamp(1rem, 3svh, 3rem);
+	}
+}
+
+.interior h1 {
+	width: fit-content;
+	margin: 0;
+	font-size: var(--size-display);
+	font-weight: 500;
+	letter-spacing: -0.02em;
+	line-height: 1.15;
+}
+
+.interior-intro p {
+	margin: var(--space-small) 0 0;
+	color: var(--text-secondary);
+	font-size: var(--size-lead);
+	text-wrap: balance;
+}

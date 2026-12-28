@@ -15,7 +15,6 @@ export interface Company {
 
 export const journeyContent = {
 	subtitle: "From software development to technical leadership.",
-	returnLabel: "Back to home",
 	sectionLabel: "Professional experience",
 	educationLabel: "Education.",
 } as const;

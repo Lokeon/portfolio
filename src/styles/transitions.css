@@ -3,11 +3,19 @@
 		navigation: auto;
 	}
 
-	[data-transition="journey"] span,
-	.journey h1 {
+	[data-transition] > span {
 		display: block;
-		view-transition-name: journey-title;
 		line-height: 1.15;
+	}
+
+	[data-transition="journey"] span,
+	h1[data-transition="journey"] {
+		view-transition-name: journey-title;
+	}
+
+	[data-transition="expertise"] span,
+	h1[data-transition="expertise"] {
+		view-transition-name: expertise-title;
 	}
 
 	.scene {
@@ -26,12 +34,14 @@
 		animation-duration: 0s;
 	}
 
+	::view-transition-group(expertise-title),
 	::view-transition-group(journey-title),
 	::view-transition-group(atmosphere) {
 		animation-duration: calc(3 * var(--motion-duration));
 		animation-timing-function: cubic-bezier(0.22, 0.75, 0.25, 1);
 	}
 
+	::view-transition-group(expertise-title),
 	::view-transition-group(journey-title) {
 		z-index: 3;
 	}

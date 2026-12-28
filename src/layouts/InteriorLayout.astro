@@ -1,0 +1,27 @@
+---
+import { site } from "../data/site";
+import BaseLayout from "./BaseLayout.astro";
+import "../styles/interior.css";
+
+interface Props {
+	destination: { label: string; transition: string };
+	subtitle: string;
+}
+
+const { destination, subtitle } = Astro.props;
+---
+
+<BaseLayout title={`${destination.label} — ${site.brand}`}>
+	<main class="interior scene">
+		<div class="atmosphere" aria-hidden="true"></div>
+		<header>
+			<span class="wordmark">{site.brand}</span>
+			<a href="/">{site.returnLabel}</a>
+		</header>
+		<div class="interior-intro">
+			<h1 data-transition={destination.transition}>{destination.label}.</h1>
+			<p>{subtitle}</p>
+		</div>
+		<slot />
+	</main>
+</BaseLayout>

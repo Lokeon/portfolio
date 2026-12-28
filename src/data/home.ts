@@ -4,19 +4,27 @@ export const introduction = {
 } as const;
 
 interface Destination {
+	transition?: string;
 	label: string;
 	href: `/${string}/`;
 	position: "upper-left" | "upper-right" | "lower-right" | "lower-left";
 }
 
+export const expertise = {
+	label: "What I do",
+	href: "/what-i-do/",
+	transition: "expertise",
+} as const;
+
 export const journey = {
+	transition: "journey",
 	label: "My journey",
 	href: "/my-journey/",
 } as const;
 
-export const destinations = [
-	{ label: "What I do", href: "/what-i-do/", position: "upper-left" },
+export const destinations: readonly Destination[] = [
+	{ ...expertise, position: "upper-left" },
 	{ ...journey, position: "upper-right" },
 	{ label: "What I build", href: "/what-i-build/", position: "lower-right" },
 	{ label: "Find me", href: "/find-me/", position: "lower-left" },
-] as const satisfies readonly Destination[];
+];

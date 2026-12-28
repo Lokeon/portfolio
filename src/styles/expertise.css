@@ -1,0 +1,70 @@
+.interior:has(> .pillars) {
+	padding-bottom: clamp(3rem, 6svh, 5rem);
+}
+
+.interior-intro:has(+ .pillars) {
+	margin-block: clamp(2.5rem, 5svh, 5rem);
+}
+
+.pillars {
+	display: grid;
+	gap: clamp(2rem, 4svh, 4rem) var(--gutter);
+	overflow-wrap: anywhere;
+}
+
+.pillars section {
+	display: grid;
+	grid-template-rows: auto 1fr auto;
+	gap: clamp(0.75rem, 1.5svh, var(--space-small));
+	border-top: 1px solid color-mix(in srgb, var(--text-primary) 14%, transparent);
+	padding-top: clamp(1.25rem, 2.5svh, 2rem);
+}
+
+.pillars h2 {
+	margin: 0;
+	font-size: clamp(1.5rem, 2.4vw, 2.5rem);
+	font-weight: 500;
+	letter-spacing: -0.035em;
+	line-height: 1.15;
+	text-wrap: balance;
+}
+
+.pillars p {
+	margin: 0;
+	max-width: 46ch;
+	color: var(--text-secondary);
+	font-size: clamp(1rem, 1.25vw, 1.25rem);
+	line-height: 1.65;
+}
+
+.pillars .pillar-detail {
+	color: color-mix(in srgb, var(--text-muted) 50%, var(--text-secondary));
+	font-size: 0.9375rem;
+	max-width: none;
+}
+
+.pillar-detail span {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.expertise-motto {
+	display: grid;
+	margin: clamp(3rem, 6svh, 6rem) 0 0;
+	text-align: center;
+	font-size: var(--size-lead);
+	font-weight: 500;
+	letter-spacing: -0.025em;
+	line-height: 1.35;
+}
+
+@media (min-width: 52rem) {
+	.pillars {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		margin-inline-start: var(--gutter);
+	}
+}
