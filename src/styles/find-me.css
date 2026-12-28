@@ -1,0 +1,60 @@
+.interior:has(.contacts) {
+	padding-bottom: clamp(2rem, 6svh, 5rem);
+}
+
+.contacts {
+	--rule: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent);
+	margin: clamp(2rem, 6svh, 5rem) 0 0;
+	padding: 0;
+	list-style: none;
+	border-bottom: var(--rule);
+}
+
+.interior .contacts a {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	align-items: center;
+	gap: 0.5rem var(--space-small);
+	padding-block: clamp(1.25rem, 4svh, 3.5rem);
+	border-top: var(--rule);
+	text-decoration: none;
+	overflow-wrap: anywhere;
+	transition: color var(--motion-duration) var(--motion-easing);
+}
+
+.contacts strong {
+	color: var(--text-primary);
+	font-size: clamp(2rem, 3.5vw, 4rem);
+	font-weight: 500;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+}
+
+.contacts span {
+	grid-column: 1 / -1;
+	font-size: clamp(1rem, 1.25vw, 1.375rem);
+	text-wrap: balance;
+}
+
+.contacts svg {
+	grid-area: 1 / -2;
+	width: var(--size-lead);
+}
+
+.contacts a:is(:hover, :focus-visible) {
+	background: radial-gradient(ellipse at left, var(--surface), transparent 75%);
+}
+
+@media (min-width: 56rem) {
+	.contacts {
+		margin-inline-start: 12%;
+	}
+
+	.interior .contacts a {
+		grid-template-columns: 2fr 3fr auto;
+	}
+
+	.contacts span {
+		grid-area: 1 / 2;
+	}
+}

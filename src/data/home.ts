@@ -28,9 +28,15 @@ export const build = {
 	transition: "projects",
 } as const;
 
+export const findMe = {
+	label: "Find me",
+	href: "/find-me/",
+	transition: "contacts",
+} as const;
+
 export const destinations: readonly Destination[] = [
 	{ ...expertise, position: "upper-left" },
 	{ ...journey, position: "upper-right" },
 	{ ...build, position: "lower-right" },
-	{ label: "Find me", href: "/find-me/", position: "lower-left" },
+	{ ...findMe, position: "lower-left" },
 ];

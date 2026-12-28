@@ -8,6 +8,11 @@
 		line-height: 1.15;
 	}
 
+	[data-transition="contacts"] span,
+	h1[data-transition="contacts"] {
+		view-transition-name: contacts-title;
+	}
+
 	[data-transition="projects"] span,
 	h1[data-transition="projects"] {
 		view-transition-name: projects-title;
@@ -39,6 +44,7 @@
 		animation-duration: 0s;
 	}
 
+	::view-transition-group(contacts-title),
 	::view-transition-group(projects-title),
 	::view-transition-group(expertise-title),
 	::view-transition-group(journey-title),
@@ -47,6 +53,7 @@
 		animation-timing-function: cubic-bezier(0.22, 0.75, 0.25, 1);
 	}
 
+	::view-transition-group(contacts-title),
 	::view-transition-group(projects-title),
 	::view-transition-group(expertise-title),
 	::view-transition-group(journey-title) {
