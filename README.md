@@ -2,4 +2,4 @@
 
 Kevin López Cala’s personal portfolio, built with Astro and strict TypeScript.
 
-Use Node.js 22.23.4 or newer. Run `npm ci` and `npm run dev`. The first run downloads Satoshi from Fontshare. See the [architecture guide](docs/ARCHITECTURE.md) for prerequisites and validation, and the [design system](docs/DESIGN_SYSTEM.md) for visual conventions.
+Use Node.js 26 LTS. With nvm, run `nvm install` from the repository root to select the version in `.nvmrc`. Then run `npm ci` and `npm run dev`. The first run downloads Satoshi from Fontshare. See the [architecture guide](docs/ARCHITECTURE.md) for prerequisites and validation, and the [design system](docs/DESIGN_SYSTEM.md) for visual conventions.
