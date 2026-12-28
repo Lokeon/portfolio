@@ -26,9 +26,10 @@ The predev and prebuild hooks run scripts/fonts.sh. A fresh checkout needs a POS
 
 Run these checks before merging.
 
-1. `npm run lint` checks source and Astro configuration with Biome. Full HTML parsing lets Biome recognize template references in Astro files.
-2. `npm run check` checks Astro templates and strict TypeScript.
-3. `npm run build` generates static HTML and external stylesheets in dist.
+1. `npm run security:audit` checks production and development dependencies for known vulnerabilities.
+2. `npm run lint` checks source and Astro configuration with Biome. Full HTML parsing lets Biome recognize template references in Astro files.
+3. `npm run check` checks Astro templates and strict TypeScript.
+4. `npm run build` generates static HTML and external stylesheets in dist.
 
 For local visual review, run `npm run preview` after the build.
 
@@ -36,9 +37,22 @@ For local visual review, run `npm run preview` after the build.
 
 [`ci.yml`](../.github/workflows/ci.yml) runs on pull requests targeting `main`, pushes to `main` and manual dispatch. A newer run cancels an older run for the same event and Git ref. This keeps manual runs independent of automatic checks.
 
-One GitHub-hosted Ubuntu job runs `npm ci` and the three checks above in order, with a ten-minute timeout. `actions/setup-node` reads the Node.js version from `.nvmrc`. The npm download cache uses `package-lock.json` as its key input. Each job installs dependencies from scratch and runs the existing Satoshi verification through `prebuild`.
+The `validate` job runs `npm ci --no-audit` and the four checks above in order on a GitHub-hosted Ubuntu runner with a ten-minute timeout. Keep the job name stable for branch protection on `main`. `actions/setup-node` reads the Node.js version from `.nvmrc`. The npm download cache uses `package-lock.json` as its key input. Each job installs dependencies from scratch and runs the existing Satoshi verification through `prebuild`.
+
+CI skips the implicit installation audit to avoid duplicating the software composition analysis (SCA) step. That step runs `npm audit --audit-level=high --include=dev`. Low and moderate findings appear in the report without blocking CI. High or critical findings and audit errors, including registry failures, stop the job. The audit applies no fixes.
 
 The workflow grants only read access to repository contents. Checkout leaves no credentials for subsequent steps. Both official actions are pinned to full commit SHAs. When upgrading, verify each SHA against the upstream release tag and update the adjacent version comment.
+
+### Temporary SVGO dependency override
+
+Astro 7.5.3 uses SVGO 4.1.0, whose dependency ranges exclude the patched selector libraries. The root `package.json` scopes overrides to `svgo@4.1.0`, selecting `css-select@7.0.0` and `css-what@8.1.0`. SVGO and css-select share one copy of css-what. The lockfile resolves css-select’s `domutils` dependency to 4.1.2 without a separate override.
+
+- `css-what` 8.1.0 fixes selector injection and stack exhaustion during parsing and serialization ([GHSA-4x64-245j-54h4](https://github.com/advisories/GHSA-4x64-245j-54h4), [GHSA-2xp8-p559-r942](https://github.com/advisories/GHSA-2xp8-p559-r942), [GHSA-9j36-46c5-8qff](https://github.com/advisories/GHSA-9j36-46c5-8qff)).
+- `domutils` 4.1.0 fixes resource exhaustion in subset removal and feed processing ([GHSA-42h4-gpjh-8xhf](https://github.com/advisories/GHSA-42h4-gpjh-8xhf), [GHSA-67qx-9g9r-35qr](https://github.com/advisories/GHSA-67qx-9g9r-35qr)), plus excessive traversal time and stack exhaustion ([GHSA-qx47-vpjg-465w](https://github.com/advisories/GHSA-qx47-vpjg-465w), [GHSA-f3vc-4w2g-4762](https://github.com/advisories/GHSA-f3vc-4w2g-4762), [GHSA-5pwf-qwq7-cwxj](https://github.com/advisories/GHSA-5pwf-qwq7-cwxj), [GHSA-pvqx-4ghw-x6gp](https://github.com/advisories/GHSA-pvqx-4ghw-x6gp)).
+
+These major upgrades exceed SVGO’s declared ranges. Node.js 26 supports the ESM-only packages, but removed APIs and selector behavior changes can affect optimization. The site leaves Astro’s optional SVG optimizer disabled, so a normal build alone cannot verify compatibility. Test SVGO directly with styled SVGs, nested groups, attribute and sibling selectors, and the favicon. Compare optimized output and generated site files against the previous build.
+
+Recheck the override whenever Astro or SVGO changes. Remove it once the upstream dependency ranges support patched versions without overrides. Regenerate the lockfile, run `npm ci --no-audit`, and verify with `npm ls` that every css-what and domutils copy meets the respective patch floor. Require a clean audit for these advisories and repeat the compatibility checks, lint, type check and build before merging.
 
 ## Homepage
 

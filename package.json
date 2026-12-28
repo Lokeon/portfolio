@@ -13,10 +13,17 @@
     "predev": "sh scripts/fonts.sh",
     "prebuild": "sh scripts/fonts.sh",
     "check": "astro check",
-    "lint": "biome lint src astro.config.mjs"
+    "lint": "biome lint src astro.config.mjs",
+    "security:audit": "npm audit --audit-level=high --include=dev"
   },
   "dependencies": {
     "astro": "^7.5.2"
+  },
+  "overrides": {
+    "svgo@4.1.0": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    }
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
