@@ -3,11 +3,10 @@
 }
 
 .contacts {
-	--rule: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent);
 	margin: clamp(2rem, 6svh, 5rem) 0 0;
 	padding: 0;
 	list-style: none;
-	border-bottom: var(--rule);
+	border-bottom: var(--entry-divider);
 }
 
 .interior .contacts a {
@@ -16,7 +15,7 @@
 	align-items: center;
 	gap: 0.5rem var(--space-small);
 	padding-block: clamp(1.25rem, 4svh, 3.5rem);
-	border-top: var(--rule);
+	border-top: var(--entry-divider);
 	text-decoration: none;
 	overflow-wrap: anywhere;
 	transition: color var(--motion-duration) var(--motion-easing);
@@ -24,7 +23,7 @@
 
 .contacts strong {
 	color: var(--text-primary);
-	font-size: clamp(2rem, 3.5vw, 4rem);
+	font-size: var(--size-entry-title);
 	font-weight: 500;
 	line-height: 1.1;
 	letter-spacing: -0.02em;

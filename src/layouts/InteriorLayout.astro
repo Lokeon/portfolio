@@ -1,10 +1,11 @@
 ---
+import type { Destination } from "../data/home";
 import { site } from "../data/site";
 import BaseLayout from "./BaseLayout.astro";
 import "../styles/interior.css";
 
 interface Props {
-	destination: { label: string; transition: string };
+	destination: Destination;
 	subtitle: string;
 }
 

@@ -3,10 +3,15 @@ export const introduction = {
 	description: "I design secure cloud infrastructure and automate systems.",
 } as const;
 
-interface Destination {
-	transition?: string;
+export type TransitionId = "expertise" | "journey" | "projects" | "contacts";
+
+export interface Destination {
+	transition: TransitionId;
 	label: string;
 	href: `/${string}/`;
+}
+
+interface HomeDestination extends Destination {
 	position: "upper-left" | "upper-right" | "lower-right" | "lower-left";
 }
 
@@ -34,7 +39,7 @@ export const findMe = {
 	transition: "contacts",
 } as const;
 
-export const destinations: readonly Destination[] = [
+export const destinations: readonly HomeDestination[] = [
 	{ ...expertise, position: "upper-left" },
 	{ ...journey, position: "upper-right" },
 	{ ...build, position: "lower-right" },

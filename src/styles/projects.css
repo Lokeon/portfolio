@@ -1,16 +1,15 @@
 .projects {
-	--rule: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent);
 	margin: clamp(1.5rem, 4svh, 3rem) 0 0.5rem;
 	padding: 0;
 	list-style: none;
-	border-bottom: var(--rule);
+	border-bottom: var(--entry-divider);
 }
 
 .project-entry {
 	display: grid;
 	gap: 1.5rem;
 	padding-block: clamp(1.25rem, 3svh, 2rem) 0.75rem;
-	border-top: var(--rule);
+	border-top: var(--entry-divider);
 	overflow-wrap: anywhere;
 }
 
@@ -22,7 +21,7 @@
 
 .project-entry h2 {
 	margin: 0;
-	font-size: clamp(2rem, 3.5vw, 4rem);
+	font-size: var(--size-entry-title);
 	font-weight: 500;
 	line-height: 1.1;
 	letter-spacing: -0.02em;

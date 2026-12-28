@@ -1,5 +1,11 @@
 # Lokeon Portfolio — Engineering Guidelines
 
+## Privacy and external data access
+
+- Work only within this repository by default.
+- Never access connected personal applications or unrelated files without explicit user authorization.
+- Ask the user for missing information instead of retrieving personal data from external sources.
+
 ## Architecture
 
 - Follow separation of concerns and DRY principles.

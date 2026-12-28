@@ -1,13 +1,15 @@
 export const subtitle = "Personal projects, experiments and practical engineering.";
 
+type HttpsUrl = `https://${string}`;
+
 export interface Project {
 	name: string;
 	period: string;
 	status: string;
 	description: string;
 	focus: readonly string[];
-	sourceUrl: string;
-	liveUrl?: string;
+	sourceUrl: HttpsUrl;
+	liveUrl?: HttpsUrl;
 	image?: { src: string; alt: string; width: number; height: number };
 }
 
@@ -32,7 +34,7 @@ export const projects: readonly Project[] = [
 	},
 ];
 
-export const moreProjects = {
+export const moreProjects: { label: string; href: HttpsUrl } = {
 	label: "More projects on GitHub.",
 	href: "https://github.com/Lokeon",
 };
