@@ -43,6 +43,17 @@ CI skips the implicit installation audit to avoid duplicating the software compo
 
 The workflow grants only read access to repository contents. Checkout leaves no credentials for subsequent steps. Both official actions are pinned to full commit SHAs. When upgrading, verify each SHA against the upstream release tag and update the adjacent version comment.
 
+### Temporary SVGO dependency override
+
+Astro 7.5.3 uses SVGO 4.1.0, whose dependency ranges exclude the patched selector libraries. The root `package.json` scopes overrides to `svgo@4.1.0`, selecting `css-select@7.0.0` and `css-what@8.1.0`. SVGO and css-select share one copy of css-what. The lockfile resolves css-select’s `domutils` dependency to 4.1.2 without a separate override.
+
+- `css-what` 8.1.0 fixes selector injection and stack exhaustion during parsing and serialization ([GHSA-4x64-245j-54h4](https://github.com/advisories/GHSA-4x64-245j-54h4), [GHSA-2xp8-p559-r942](https://github.com/advisories/GHSA-2xp8-p559-r942), [GHSA-9j36-46c5-8qff](https://github.com/advisories/GHSA-9j36-46c5-8qff)).
+- `domutils` 4.1.0 fixes resource exhaustion in subset removal and feed processing ([GHSA-42h4-gpjh-8xhf](https://github.com/advisories/GHSA-42h4-gpjh-8xhf), [GHSA-67qx-9g9r-35qr](https://github.com/advisories/GHSA-67qx-9g9r-35qr)), plus excessive traversal time and stack exhaustion ([GHSA-qx47-vpjg-465w](https://github.com/advisories/GHSA-qx47-vpjg-465w), [GHSA-f3vc-4w2g-4762](https://github.com/advisories/GHSA-f3vc-4w2g-4762), [GHSA-5pwf-qwq7-cwxj](https://github.com/advisories/GHSA-5pwf-qwq7-cwxj), [GHSA-pvqx-4ghw-x6gp](https://github.com/advisories/GHSA-pvqx-4ghw-x6gp)).
+
+These major upgrades exceed SVGO’s declared ranges. Node.js 26 supports the ESM-only packages, but removed APIs and selector behavior changes can affect optimization. The site leaves Astro’s optional SVG optimizer disabled, so a normal build alone cannot verify compatibility. Test SVGO directly with styled SVGs, nested groups, attribute and sibling selectors, and the favicon. Compare optimized output and generated site files against the previous build.
+
+Recheck the override whenever Astro or SVGO changes. Remove it once the upstream dependency ranges support patched versions without overrides. Regenerate the lockfile, run `npm ci --no-audit`, and verify with `npm ls` that every css-what and domutils copy meets the respective patch floor. Require a clean audit for these advisories and repeat the compatibility checks, lint, type check and build before merging.
+
 ## Homepage
 
 The introduction occupies the middle row of a three-row grid. Navigation spans the grid and shares its rows via CSS subgrid, keeping links clear of the introduction as text wraps. The navigation container passes pointer events through to the introduction so the text remains selectable. Only the links receive pointer events. The destinations in `src/data/home.ts` link to the four interior pages.
