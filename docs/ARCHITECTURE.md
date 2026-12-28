@@ -37,11 +37,25 @@ For local visual review, run `npm run preview` after the build.
 
 [`ci.yml`](../.github/workflows/ci.yml) runs on pull requests targeting `main`, pushes to `main` and manual dispatch. A newer run cancels an older run for the same event and Git ref. This keeps manual runs independent of automatic checks.
 
-The `validate` job runs `npm ci --no-audit` and the four checks above in order on a GitHub-hosted Ubuntu runner with a ten-minute timeout. Keep the job name stable for branch protection on `main`. `actions/setup-node` reads the Node.js version from `.nvmrc`. The npm download cache uses `package-lock.json` as its key input. Each job installs dependencies from scratch and runs the existing Satoshi verification through `prebuild`.
+After secret scanning, the `validate` job runs `npm ci --no-audit` and the four checks above in order on a GitHub-hosted Ubuntu runner with a ten-minute timeout. Keep the job name stable for branch protection on `main`. `actions/setup-node` reads the Node.js version from `.nvmrc`. The npm download cache uses `package-lock.json` as its key input. Each job installs dependencies from scratch and runs the existing Satoshi verification through `prebuild`.
 
 CI skips the implicit installation audit to avoid duplicating the software composition analysis (SCA) step. That step runs `npm audit --audit-level=high --include=dev`. Low and moderate findings appear in the report without blocking CI. High or critical findings and audit errors, including registry failures, stop the job. The audit applies no fixes.
 
-The workflow grants only read access to repository contents. Checkout leaves no credentials for subsequent steps. Both official actions are pinned to full commit SHAs. When upgrading, verify each SHA against the upstream release tag and update the adjacent version comment.
+The workflow grants only `contents: read` for checkout. Checkout leaves no credentials for subsequent steps. All actions are pinned to full commit SHAs. When upgrading, verify each SHA against the upstream release tag and update the adjacent version comment.
+
+### Secret scanning
+
+Immediately after checkout, [scripts/scan-secrets.sh](../scripts/scan-secrets.sh) downloads the official [Gitleaks 8.30.1 release](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1) for Linux x64 into a temporary directory. It verifies the archive against the pinned SHA-256 before extracting the CLI and removes the directory on exit. When upgrading, verify the Linux x64 archive against the upstream release checksums and update the version and digest together.
+
+Checkout uses `fetch-depth: 0`. The script rejects shallow repositories and passes `--full-history --diff-merges=separate HEAD` to Git through Gitleaks. Git walks all parents and [compares each merge with each parent](https://git-scm.com/docs/git-log#Documentation/git-log.txt---diff-mergesseparate), covering merge resolutions and side branches. Historical additions remain in scope after deletion. The scan does not depend on a paginated commit list, GitHub API calls, tokens or a license key.
+
+| Event | History reachable from the checked-out HEAD |
+| --- | --- |
+| Pull request targeting `main` | GitHub’s test merge commit and the histories of both the base and PR head, regardless of PR size. |
+| Push to `main` | The pushed tip and all its ancestors, including earlier pushes. |
+| Manual dispatch | The selected ref’s commit and all its ancestors. |
+
+Unreachable commits and uncommitted files are outside this scan. The CLI uses built-in rules and `--redact=100` without verbose output or report generation. Findings return exit code 2. Any nonzero exit from installation or scanning stops `validate` before Node setup. No results are uploaded or posted.
 
 ### Temporary SVGO dependency override
 
