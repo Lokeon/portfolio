@@ -1,6 +1,8 @@
 ---
+import CompanyExperience from "../components/CompanyExperience.astro";
+import { education } from "../data/education";
 import { journey } from "../data/home";
-import { journeyContent } from "../data/journey";
+import { companies, journeyContent } from "../data/journey";
 import { site } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/journey.css";
@@ -9,10 +11,29 @@ import "../styles/journey.css";
 <BaseLayout title={`${journey.label} — ${site.brand}`}>
 	<main class="journey scene">
 		<div class="atmosphere" aria-hidden="true"></div>
-		<a href="/">{journeyContent.returnLabel}</a>
-		<section>
-			<h1>{journey.label}</h1>
-			<p>{journeyContent.placeholder}</p>
+		<header>
+			<span class="wordmark">{site.brand}</span>
+			<a href="/">{journeyContent.returnLabel}</a>
+		</header>
+		<div class="journey-intro">
+			<h1>{journey.label}.</h1>
+			<p>{journeyContent.subtitle}</p>
+		</div>
+		<section class="employment" aria-label={journeyContent.sectionLabel}>
+			{companies.map((company) => <CompanyExperience company={company} />)}
+		</section>
+		<section class="education" aria-labelledby="education-title">
+			<h2 id="education-title">{journeyContent.educationLabel}</h2>
+			<dl>
+				{education.map(({ subject, degree, university, detail }) => (
+					<div>
+						<dt>{subject}</dt>
+						<dd>{degree}</dd>
+						<dd>{university}</dd>
+						<dd class="qualification-detail">{detail}</dd>
+					</div>
+				))}
+			</dl>
 		</section>
 	</main>
 </BaseLayout>

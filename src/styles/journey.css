@@ -1,14 +1,18 @@
 .journey {
-	display: grid;
-	grid-template-rows: auto 1fr;
-	gap: var(--gutter);
 	min-height: 100dvh;
-	padding: clamp(1rem, 4vh, 4rem) var(--gutter);
+	padding: clamp(1rem, 4vh, 4rem) var(--gutter) clamp(4rem, 10vw, 10rem);
+}
+
+.journey header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-small);
+	flex-wrap: wrap;
 }
 
 .journey a {
-	justify-self: start;
-	padding-block: var(--space-small);
+	padding-block: 0.75rem;
 	color: var(--text-secondary);
 	text-underline-offset: 0.3em;
 }
@@ -17,9 +21,15 @@
 	color: var(--text-primary);
 }
 
-.journey section {
-	align-self: center;
-	padding-bottom: var(--gutter);
+.journey-intro {
+	margin-block: clamp(4rem, 12svh, 10rem) clamp(3rem, 9svh, 8rem);
+}
+
+@media (min-width: 56rem) {
+	.journey-intro {
+		margin-block: clamp(3rem, 8svh, 7rem) clamp(1rem, 3svh, 3rem);
+	}
+
 }
 
 .journey h1 {
@@ -31,7 +41,64 @@
 	line-height: 1.15;
 }
 
-.journey p {
+.journey-intro p {
+	margin: var(--space-small) 0 0;
 	color: var(--text-secondary);
 	font-size: var(--size-lead);
+	text-wrap: balance;
+}
+
+.employment {
+	max-width: 64rem;
+
+}
+
+.education {
+	margin-top: clamp(5rem, 13vw, 13rem);
+	overflow-wrap: anywhere;
+}
+
+.education h2 {
+	margin: 0;
+	font-size: clamp(2rem, 5vw, 4.5rem);
+	font-weight: 500;
+	letter-spacing: -0.045em;
+	line-height: 1.1;
+}
+
+.education dl {
+	display: grid;
+	gap: clamp(3.5rem, 7vw, 7rem);
+	margin: clamp(3rem, 6vw, 6rem) 0 0;
+}
+
+.education dt {
+	margin-bottom: 1rem;
+	font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+	line-height: 1.15;
+	letter-spacing: -0.035em;
+	font-weight: 500;
+	text-wrap: balance;
+}
+
+.education dd {
+	margin: 0;
+	color: var(--text-secondary);
+	line-height: 1.65;
+}
+
+.education .qualification-detail {
+	margin-top: 0.75rem;
+	font-size: 0.9rem;
+}
+
+@media (min-width: 52rem) {
+	.education dl {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		margin-inline-start: var(--gutter);
+	}
+
+	.education dl > div + div {
+		margin-top: 4rem;
+	}
 }

@@ -9,10 +9,6 @@
 .home .wordmark {
 	grid-area: 1 / 1;
 	place-self: start;
-	font-size: clamp(1.375rem, 2vw, 2rem);
-	font-weight: 700;
-	line-height: 1;
-	letter-spacing: -0.05em;
 }
 
 .home > header {

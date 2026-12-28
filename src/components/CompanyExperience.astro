@@ -1,0 +1,43 @@
+---
+import { type Company, employmentYears } from "../data/journey";
+import "../styles/company-experience.css";
+
+interface Props {
+	company: Company;
+}
+
+const { company } = Astro.props;
+---
+
+<details class="experience" data-current={company.current}>
+	<summary>
+		<span class="period">{employmentYears(company.period)}</span>
+		<strong>{company.name}</strong>
+		<span class="roles">
+			{company.roles.map((role) => <span>{role.title}</span>)}
+		</span>
+		<span class="indicator" aria-hidden="true"></span>
+	</summary>
+	{company.roles.map((role) => {
+		const period = role.period ?? (company.roles.length === 1 ? company.period : undefined);
+
+		return (
+			<div class="role-detail">
+				<div>
+					<h2>{role.title}</h2>
+					{period && <p class="period">{period}</p>}
+				</div>
+				<p>{role.description}</p>
+				{role.responsibilities && (
+					<div>
+						<p>Key responsibilities</p>
+						<ul>
+							{role.responsibilities.map((item) => <li>{item}</li>)}
+						</ul>
+					</div>
+				)}
+				<p class="technologies"><b>Technologies</b> {role.technologies.join(", ")}.</p>
+			</div>
+		);
+	})}
+</details>
