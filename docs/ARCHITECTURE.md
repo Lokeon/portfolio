@@ -26,9 +26,10 @@ The predev and prebuild hooks run scripts/fonts.sh. A fresh checkout needs a POS
 
 Run these checks before merging.
 
-1. `npm run lint` checks source and Astro configuration with Biome. Full HTML parsing lets Biome recognize template references in Astro files.
-2. `npm run check` checks Astro templates and strict TypeScript.
-3. `npm run build` generates static HTML and external stylesheets in dist.
+1. `npm run security:audit` checks production and development dependencies for known vulnerabilities.
+2. `npm run lint` checks source and Astro configuration with Biome. Full HTML parsing lets Biome recognize template references in Astro files.
+3. `npm run check` checks Astro templates and strict TypeScript.
+4. `npm run build` generates static HTML and external stylesheets in dist.
 
 For local visual review, run `npm run preview` after the build.
 
@@ -36,7 +37,9 @@ For local visual review, run `npm run preview` after the build.
 
 [`ci.yml`](../.github/workflows/ci.yml) runs on pull requests targeting `main`, pushes to `main` and manual dispatch. A newer run cancels an older run for the same event and Git ref. This keeps manual runs independent of automatic checks.
 
-One GitHub-hosted Ubuntu job runs `npm ci` and the three checks above in order, with a ten-minute timeout. `actions/setup-node` reads the Node.js version from `.nvmrc`. The npm download cache uses `package-lock.json` as its key input. Each job installs dependencies from scratch and runs the existing Satoshi verification through `prebuild`.
+The `validate` job runs `npm ci --no-audit` and the four checks above in order on a GitHub-hosted Ubuntu runner with a ten-minute timeout. Keep the job name stable for branch protection on `main`. `actions/setup-node` reads the Node.js version from `.nvmrc`. The npm download cache uses `package-lock.json` as its key input. Each job installs dependencies from scratch and runs the existing Satoshi verification through `prebuild`.
+
+CI skips the implicit installation audit to avoid duplicating the software composition analysis (SCA) step. That step runs `npm audit --audit-level=high --include=dev`. Low and moderate findings appear in the report without blocking CI. High or critical findings and audit errors, including registry failures, stop the job. The audit applies no fixes.
 
 The workflow grants only read access to repository contents. Checkout leaves no credentials for subsequent steps. Both official actions are pinned to full commit SHAs. When upgrading, verify each SHA against the upstream release tag and update the adjacent version comment.
 
