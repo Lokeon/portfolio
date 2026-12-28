@@ -56,6 +56,14 @@ Keep static delivery intact. Avoid features that inject scripts or override the 
 - [ ] Verify both files return 200 with appropriate text and XML content types. Confirm public crawling is allowed and the sitemap points only to HTTPS pages returning 200 directly, each with a matching canonical URL.
 - [ ] Confirm no unexpected HSTS header is present. Record the revision and results before marking production verified.
 
+### Known Lighthouse SEO audit limitation
+
+The production Lighthouse run scored **92 for SEO** because the `robots.txt` audit could not fetch the file through `Network.loadNetworkResource`. The page’s Content Security Policy (CSP) omits `connect-src`, so `default-src 'none'` blocks the audit request. [Lighthouse issue #17292](https://github.com/GoogleChrome/lighthouse/issues/17292) describes this limitation.
+
+Search crawlers request `/robots.txt` directly, outside the page’s CSP. Direct production requests returned HTTP 200 with valid rules allowing all crawlers to access the entire site. The audit failure therefore indicates neither an invalid file nor an indexing restriction.
+
+We intentionally retain the existing CSP. The static site needs no browser-initiated data connections, and allowing them solely to improve the audit score would weaken that protection. Use the direct checks above to verify crawler access after each deployment.
+
 ## Later HSTS activation
 
 After confirming reliable HTTPS, redirects and certificate renewal, review [Cloudflare’s HSTS requirements](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/http-strict-transport-security/) and any existing edge policy. Check every affected host before applying a zone-wide setting.
