@@ -8,14 +8,26 @@ import "../styles/journey.css";
 ---
 
 <InteriorLayout destination={journey} subtitle={journeyContent.subtitle}>
-	<section class="employment" aria-label={journeyContent.sectionLabel}>
+	<section class="timeline employment" aria-labelledby="experience-title">
+		<h2 class="timeline-heading" id="experience-title">
+			<svg viewBox="0 0 24 24" aria-hidden="true">
+				<rect x="2" y="7" width="20" height="14" rx="2" />
+				<path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0M12 13v3" />
+			</svg>
+			{journeyContent.experienceLabel}
+		</h2>
 		{companies.map((company) => <CompanyExperience company={company} />)}
 	</section>
-	<section class="education" aria-labelledby="education-title">
-		<h2 id="education-title">{journeyContent.educationLabel}</h2>
+	<section class="timeline education" aria-labelledby="education-title">
+		<h2 class="timeline-heading" id="education-title">
+			<svg viewBox="0 0 24 24" aria-hidden="true">
+				<path d="m1 9 11-5 11 5-11 5L1 9Zm4 2v6q7 6 14 0v-6m3-1.5V16" />
+			</svg>
+			{journeyContent.educationLabel}
+		</h2>
 		<dl>
-			{education.map(({ subject, degree, university, detail }) => (
-				<div>
+			{education.map(({ subject, degree, university, detail, current }) => (
+				<div class="timeline-entry" data-current={current}>
 					<dt>{subject}</dt>
 					<dd>{degree}</dd>
 					<dd>{university}</dd>

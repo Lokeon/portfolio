@@ -9,7 +9,7 @@ interface Props {
 const { company } = Astro.props;
 ---
 
-<details class="experience" data-current={company.current}>
+<details class="timeline-entry experience" data-current={company.current}>
 	<summary>
 		<span class="period">{employmentYears(company.period)}</span>
 		<strong>{company.name}</strong>
@@ -24,7 +24,7 @@ const { company } = Astro.props;
 		return (
 			<div class="role-detail">
 				<div>
-					<h2>{role.title}</h2>
+					<h3>{role.title}</h3>
 					{period && <p class="period">{period}</p>}
 				</div>
 				<p>{role.description}</p>

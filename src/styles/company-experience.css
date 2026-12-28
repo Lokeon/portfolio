@@ -1,14 +1,6 @@
 .experience {
-	--space: clamp(2.75rem, 5vw, 5rem);
-	--rail: 0.25rem;
-	--inset: clamp(1.5rem, 5vw, 2rem);
-	--marker: 0.375rem;
 	--date-height: 1.3125rem;
 	--anchor: calc(var(--space) + var(--date-height) / 2);
-	position: relative;
-	padding-block: var(--space);
-	padding-inline-start: var(--inset);
-	overflow-wrap: anywhere;
 }
 
 .experience summary {
@@ -18,35 +10,6 @@
 	gap: 0.75rem clamp(1rem, 4vw, 4rem);
 	cursor: pointer;
 	list-style: none;
-}
-
-/* Anchor each segment to the disclosure box so it grows with open roles. */
-.experience:not(:last-child) summary::before,
-.experience summary::after {
-	content: "";
-	position: absolute;
-	inset-inline-start: var(--rail);
-	top: var(--anchor);
-	pointer-events: none;
-}
-
-.experience:not(:last-child) summary::before {
-	width: 1px;
-	height: 100%;
-	background: color-mix(in srgb, var(--text-primary) 12%, transparent);
-}
-
-.experience summary::after {
-	width: var(--marker);
-	aspect-ratio: 1;
-	border-radius: 50%;
-	transform: translate(-50%, -50%);
-	background: var(--text-muted);
-}
-
-.experience[data-current] summary::after {
-	--marker: 0.5625rem;
-	background: var(--text-primary);
 }
 
 .experience summary::-webkit-details-marker {
@@ -129,11 +92,11 @@
 	margin-top: clamp(3.75rem, 7vw, 6rem);
 }
 
-.role-detail :is(h2, p, ul) {
+.role-detail :is(h3, p, ul) {
 	margin: 0;
 }
 
-.role-detail h2 {
+.role-detail h3 {
 	color: var(--text-primary);
 	font-size: clamp(1.25rem, 2vw, 1.75rem);
 	letter-spacing: -0.025em;
@@ -167,9 +130,6 @@
 
 @media (min-width: 56rem) {
 	.experience {
-		--space: clamp(2rem, 4.5svh, 3rem);
-		--rail: 10rem;
-		--inset: calc(var(--rail) + 2.25rem);
 		--heading-size: clamp(1.625rem, 2.1vw, 2.125rem);
 		--anchor: calc(var(--space) + var(--heading-size) * 0.575);
 	}

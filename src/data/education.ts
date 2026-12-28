@@ -3,6 +3,7 @@ interface Qualification {
 	degree: string;
 	university: string;
 	detail: string;
+	current?: boolean;
 }
 
 export const education: readonly Qualification[] = [
@@ -11,6 +12,7 @@ export const education: readonly Qualification[] = [
 		degree: "Master's Degree",
 		university: "Universitat Oberta de Catalunya",
 		detail: "In progress",
+		current: true,
 	},
 	{
 		subject: "Computer Engineering",

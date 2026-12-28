@@ -20,6 +20,7 @@
 }
 
 .interior .atmosphere {
+	position: fixed;
 	translate: 18% 10%;
 }
 
