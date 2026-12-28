@@ -6,8 +6,8 @@
 	--text-primary: #e7e5df;
 	--font-primary: "Satoshi", system-ui, sans-serif;
 	--size-body: 1rem;
-	--size-display: clamp(4rem, 16vw, 12rem);
-	--size-lead: clamp(1.25rem, 3vw, 2rem);
+	--size-display: clamp(2rem, min(8.5vw, 3.7vw + 1.375rem), 5.5rem);
+	--size-lead: clamp(1.125rem, 2vw, 2rem);
 	--gutter: clamp(1.5rem, 8vw, 9rem);
 	--space-small: 1rem;
 	--motion-duration: 240ms;

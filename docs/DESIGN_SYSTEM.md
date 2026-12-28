@@ -21,10 +21,10 @@ Muted text on the surface falls below 4.5:1 contrast. Use secondary text over gr
 
 ## Type and composition
 
-Use the self-hosted Satoshi variable font with system fallbacks and swap loading. Set body copy at 1rem with 1.5 line height. Reserve the fluid display size and tight tracking for short headings. Use the lead size for the motto.
+Use the self-hosted Satoshi variable font with system fallbacks and swap loading. Set body copy at 1rem with 1.5 line height. Reserve the fluid display size and tight tracking for short headings. Use the lead size for the role and slightly enlarged primary text for the two-line motto.
 
 Use fluid gutters and generous negative space. Offset secondary content from the main heading while preserving reading order in the DOM. Let text wrap and the page grow on small screens. Use soft radial gradients for a blurred backdrop without hard dividers.
 
 ## Motion
 
-Use the shared duration and easing for short transitions. The motto fades in once. Reduced motion sets the duration to zero. Keep content visible without animation and avoid delaying interaction.
+Use the shared duration and easing for short transitions. The introduction and navigation fade in together. Links brighten over a diffuse highlight on hover and keyboard focus. The elliptical backdrop drifts slowly. Reduced motion keeps the backdrop still, skips the entrance and makes feedback immediate. Keep content visible without animation and avoid delaying interaction.

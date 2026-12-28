@@ -1,0 +1,60 @@
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+
+	[data-transition="journey"] span,
+	.journey h1 {
+		display: block;
+		view-transition-name: journey-title;
+		line-height: 1.15;
+	}
+
+	.scene {
+		view-transition-name: page;
+	}
+
+	::view-transition-group(page) {
+		z-index: 2;
+	}
+
+	.atmosphere {
+		view-transition-name: atmosphere;
+	}
+
+	:root:active-view-transition .home > :not(.atmosphere) {
+		animation-duration: 0s;
+	}
+
+	::view-transition-group(journey-title),
+	::view-transition-group(atmosphere) {
+		animation-duration: calc(3 * var(--motion-duration));
+		animation-timing-function: cubic-bezier(0.22, 0.75, 0.25, 1);
+	}
+
+	::view-transition-group(journey-title) {
+		z-index: 3;
+	}
+
+	::view-transition-group(atmosphere) {
+		z-index: 1;
+	}
+
+	::view-transition-old(page) {
+		animation: page-fade var(--motion-duration) var(--motion-easing) reverse both;
+	}
+
+	::view-transition-new(page) {
+		animation: page-fade calc(2 * var(--motion-duration)) var(--motion-easing)
+			var(--motion-duration) both;
+	}
+
+	@keyframes page-fade {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+}

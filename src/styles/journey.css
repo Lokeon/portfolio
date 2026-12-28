@@ -1,0 +1,37 @@
+.journey {
+	display: grid;
+	grid-template-rows: auto 1fr;
+	gap: var(--gutter);
+	min-height: 100dvh;
+	padding: clamp(1rem, 4vh, 4rem) var(--gutter);
+}
+
+.journey a {
+	justify-self: start;
+	padding-block: var(--space-small);
+	color: var(--text-secondary);
+	text-underline-offset: 0.3em;
+}
+
+.journey a:is(:hover, :focus-visible) {
+	color: var(--text-primary);
+}
+
+.journey section {
+	align-self: center;
+	padding-bottom: var(--gutter);
+}
+
+.journey h1 {
+	width: fit-content;
+	margin: 0;
+	font-size: var(--size-display);
+	font-weight: 500;
+	letter-spacing: -0.02em;
+	line-height: 1.15;
+}
+
+.journey p {
+	color: var(--text-secondary);
+	font-size: var(--size-lead);
+}

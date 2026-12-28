@@ -1,11 +1,16 @@
 ---
-import Brand from "../components/Brand.astro";
+import HomeNavigation from "../components/HomeNavigation.astro";
+import Introduction from "../components/Introduction.astro";
 import { site } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/home.css";
 ---
 
 <BaseLayout title={`${site.brand} — ${site.author}`}>
-	<main>
-		<Brand />
+	<main class="home scene">
+		<div class="atmosphere" aria-hidden="true"></div>
+		<span class="wordmark">{site.brand}</span>
+		<Introduction />
+		<HomeNavigation />
 	</main>
 </BaseLayout>

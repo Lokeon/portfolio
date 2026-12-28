@@ -1,0 +1,18 @@
+---
+import { journey } from "../data/home";
+import { journeyContent } from "../data/journey";
+import { site } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/journey.css";
+---
+
+<BaseLayout title={`${journey.label} — ${site.brand}`}>
+	<main class="journey scene">
+		<div class="atmosphere" aria-hidden="true"></div>
+		<a href="/">{journeyContent.returnLabel}</a>
+		<section>
+			<h1>{journey.label}</h1>
+			<p>{journeyContent.placeholder}</p>
+		</section>
+	</main>
+</BaseLayout>

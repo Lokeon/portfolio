@@ -1,0 +1,37 @@
+.scene {
+	position: relative;
+	isolation: isolate;
+	overflow: clip;
+}
+
+.atmosphere {
+	position: absolute;
+	inset: -10%;
+	z-index: -1;
+	pointer-events: none;
+	background: radial-gradient(
+		ellipse 49% 46% at 45% 50%,
+		transparent 20%,
+		var(--surface) 62%,
+		transparent 96%
+	);
+	transform: rotate(-8deg);
+	opacity: 0.8;
+}
+
+.journey .atmosphere {
+	translate: 18% 10%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.atmosphere {
+		animation: atmosphere 24s ease-in-out infinite alternate;
+	}
+
+	@keyframes atmosphere {
+		to {
+			transform: translate(3%, -2%) rotate(-4deg) scale(1.06);
+			opacity: 0.62;
+		}
+	}
+}

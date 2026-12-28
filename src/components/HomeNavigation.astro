@@ -1,0 +1,16 @@
+---
+import { destinations, journey } from "../data/home";
+import "../styles/home-navigation.css";
+---
+
+<nav class="home-navigation" aria-label="Main">
+	{destinations.map(({ label, href, position }) => (
+		<a
+			href={href}
+			class={position}
+			data-transition={href === journey.href ? "journey" : undefined}
+		>
+			<span>{label}</span>
+		</a>
+	))}
+</nav>

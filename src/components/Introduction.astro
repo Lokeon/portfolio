@@ -1,0 +1,14 @@
+---
+import { introduction } from "../data/home";
+import { site } from "../data/site";
+import "../styles/introduction.css";
+---
+
+<header class="introduction">
+	<h1>{site.author}</h1>
+	<p class="role">{introduction.role}</p>
+	<p class="description">{introduction.description}</p>
+	<p class="motto">
+		{site.motto.map((line) => <span>{line}</span>)}
+	</p>
+</header>

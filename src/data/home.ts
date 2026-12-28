@@ -1,0 +1,22 @@
+export const introduction = {
+	role: "DevOps & Cloud Technical Lead",
+	description: "I design secure cloud infrastructure and automate systems.",
+} as const;
+
+interface Destination {
+	label: string;
+	href: `/${string}/`;
+	position: "upper-left" | "upper-right" | "lower-right" | "lower-left";
+}
+
+export const journey = {
+	label: "My journey",
+	href: "/my-journey/",
+} as const;
+
+export const destinations = [
+	{ label: "What I do", href: "/what-i-do/", position: "upper-left" },
+	{ ...journey, position: "upper-right" },
+	{ label: "What I build", href: "/what-i-build/", position: "lower-right" },
+	{ label: "Find me", href: "/find-me/", position: "lower-left" },
+] as const satisfies readonly Destination[];

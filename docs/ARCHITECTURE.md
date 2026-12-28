@@ -28,3 +28,13 @@ Run these checks before merging.
 2. `npm run check` checks Astro templates and strict TypeScript.
 3. `npm run build` generates static HTML and external stylesheets in dist.
 4. `npm run preview` serves the production output for visual review.
+
+## Homepage
+
+The introduction occupies the middle row of a three-row grid. Navigation spans the grid and shares its rows via CSS subgrid, keeping links clear of the introduction as text wraps. The navigation container passes pointer events through to the introduction so the text remains selectable. Only the links receive pointer events. The destinations in `src/data/home.ts` reserve paths for future pages.
+
+## Page transitions
+
+The homepage and /my-journey/ are static documents linked by native anchors. Astro’s ClientRouter can manage same-document swaps, but these pages need no client state or navigation hooks. Cross-document CSS View Transitions keep history, direct entry and navigation available without scripts. No TypeScript navigation handler is needed.
+
+Both documents load src/styles/transitions.css. A shared name pairs the label span with the heading, excluding the link’s hit area. Separate snapshots move the decorative atmosphere behind the fading page content. Keep each transition name unique within its document. Browsers without cross-document transitions and visitors requesting reduced motion use ordinary page loads.

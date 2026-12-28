@@ -1,0 +1,103 @@
+.home-navigation {
+	display: grid;
+	grid-template-rows: subgrid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: center;
+	pointer-events: none;
+}
+
+.home-navigation a {
+	position: relative;
+	isolation: isolate;
+	padding-block: var(--space-small);
+	pointer-events: auto;
+	color: var(--text-secondary);
+	text-decoration: none;
+	font-size: clamp(1rem, 1.45vw, 1.375rem);
+	font-weight: 500;
+	letter-spacing: -0.02em;
+	transition: color var(--motion-duration) var(--motion-easing);
+}
+
+.home-navigation a::before {
+	content: "";
+	position: absolute;
+	inset: -2.5em -4em;
+	z-index: -1;
+	pointer-events: none;
+	background: radial-gradient(ellipse, color-mix(in srgb, var(--text-primary) 7%, transparent), transparent 70%);
+	opacity: 0;
+	transition: opacity var(--motion-duration) var(--motion-easing);
+}
+
+.home-navigation a:is(:hover, :focus-visible)::before {
+	opacity: 1;
+}
+
+.home-navigation a:is(:hover, :focus-visible) {
+	color: var(--text-primary);
+}
+
+.home-navigation .upper-left {
+	grid-area: 1 / 1;
+	justify-self: start;
+}
+
+.home-navigation .upper-right {
+	grid-area: 1 / 2;
+	justify-self: end;
+}
+
+.home-navigation .lower-right {
+	grid-area: 3 / 2;
+	justify-self: end;
+}
+
+.home-navigation .lower-left {
+	grid-area: 3 / 1;
+	justify-self: start;
+}
+
+@media (min-width: 48rem) {
+	.home-navigation .upper-left {
+		margin-inline-start: 39%;
+		margin-block-end: 4vh;
+	}
+
+	.home-navigation .upper-right {
+		margin-inline-end: 14%;
+		margin-block-start: 9vh;
+	}
+
+	.home-navigation .lower-right {
+		margin-inline-end: 5%;
+		margin-block-end: 12vh;
+	}
+
+	.home-navigation .lower-left {
+		margin-inline-start: 54%;
+		margin-block-start: 3vh;
+	}
+}
+
+@media (max-width: 47.999rem) {
+	.home-navigation a {
+		min-inline-size: 44px;
+		min-block-size: 44px;
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
+	}
+
+	.home-navigation .upper-left {
+		margin-top: 3rem;
+	}
+
+	.home-navigation .upper-right {
+		margin-top: calc(3rem + 4svh);
+	}
+
+	.home-navigation .lower-left {
+		margin-top: 4svh;
+		margin-inline-start: 10%;
+	}
+}
