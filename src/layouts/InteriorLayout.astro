@@ -12,7 +12,7 @@ interface Props {
 const { destination, subtitle } = Astro.props;
 ---
 
-<BaseLayout title={`${destination.label} — ${site.brand}`}>
+<BaseLayout title={`${destination.label} — ${site.brand}`} description={subtitle}>
 	<main class="interior scene">
 		<div class="atmosphere" aria-hidden="true"></div>
 		<header>

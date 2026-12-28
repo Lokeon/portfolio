@@ -40,3 +40,7 @@ Below `48rem`, the homepage intentionally hides the introduction description vis
 The homepage, /what-i-do/, /my-journey/, /what-i-build/ and /find-me/ are static documents linked by native anchors. Astro’s ClientRouter can manage same-document swaps, but these pages need no client state or navigation hooks. Cross-document CSS View Transitions keep history, direct entry and navigation available without scripts. No TypeScript navigation handler is needed.
 
 InteriorLayout shares the atmosphere, wordmark, home link and introduction across interior pages. All pages load src/styles/transitions.css. Each implemented destination defines its transition key in src/data/home.ts. A shared name pairs the label span with the heading, excluding the link’s hit area. Separate snapshots move the decorative atmosphere behind the fading page content. Keep each transition name unique within its document. Browsers without cross-document transitions and visitors requesting reduced motion use ordinary page loads.
+
+## Metadata and branding
+
+BaseLayout resolves canonical and social URLs against Astro.site. The homepage supplies its introduction description and InteriorLayout uses each page’s subtitle. Keep public asset paths and preview dimensions in src/data/site.ts. The SVG uses Satoshi outlines and the ICO contains 16px and 32px renders. Regenerate the static social PNG when the identity, role, motto or palette changes.
