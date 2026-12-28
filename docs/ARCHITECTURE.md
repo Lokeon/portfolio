@@ -18,7 +18,9 @@ Keep rendering expressions simple. Put reusable transformations in pure TypeScri
 
 ## Local development and CI
 
-Run `npm ci` with the Node version specified in package.json. Start the development server with `npm run dev`.
+Local development and CI use Node.js 26 LTS. The `.nvmrc` file selects the major version, and `engines.node` in `package.json` declares support for all 26.x releases. Keep both files and the root package metadata in `package-lock.json` aligned when changing major versions.
+
+With nvm, run `nvm install` on first setup and `nvm use` when returning to the project. Run `npm ci` to install dependencies. Start the development server with `npm run dev`.
 
 The predev and prebuild hooks run scripts/fonts.sh. A fresh checkout needs a POSIX shell, curl, unzip, shasum and access to Fontshare. The script verifies the downloaded WOFF2 against a pinned SHA-256 digest and caches it with the license under public/fonts. On cache hits, the script verifies the same digest and requires a non-empty license file. A failed check stops development or build startup. Review upstream changes before updating the digest. Keep these files out of Git because the bundled ITF Free Font License restricts redistribution through repositories. Deploy the site with its self-hosted webfont.
 
@@ -27,7 +29,16 @@ Run these checks before merging.
 1. `npm run lint` checks source and Astro configuration with Biome. Full HTML parsing lets Biome recognize template references in Astro files.
 2. `npm run check` checks Astro templates and strict TypeScript.
 3. `npm run build` generates static HTML and external stylesheets in dist.
-4. `npm run preview` serves the production output for visual review.
+
+For local visual review, run `npm run preview` after the build.
+
+### Continuous integration
+
+[`ci.yml`](../.github/workflows/ci.yml) runs on pull requests targeting `main`, pushes to `main` and manual dispatch. A newer run cancels an older run for the same event and Git ref. This keeps manual runs independent of automatic checks.
+
+One GitHub-hosted Ubuntu job runs `npm ci` and the three checks above in order, with a ten-minute timeout. `actions/setup-node` reads the Node.js version from `.nvmrc`. The npm download cache uses `package-lock.json` as its key input. Each job installs dependencies from scratch and runs the existing Satoshi verification through `prebuild`.
+
+The workflow grants only read access to repository contents. Checkout leaves no credentials for subsequent steps. Both official actions are pinned to full commit SHAs. When upgrading, verify each SHA against the upstream release tag and update the adjacent version comment.
 
 ## Homepage
 
