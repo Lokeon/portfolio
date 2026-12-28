@@ -1,0 +1,32 @@
+/* Include short landscape viewports when the wider navigation layout is active. */
+@media (hover: none) and (pointer: coarse) and ((width < 40rem) or (height < 30rem)) {
+	/* Keep the grid and backdrop stable as browser controls retract. */
+	main.scene {
+		min-height: 100svh;
+	}
+
+	main.scene .atmosphere {
+		position: fixed;
+		inset: -10svh -10% auto;
+		height: 120svh;
+		translate: none;
+		--atmosphere-shape: 54% 40% at 46% 48%;
+		--atmosphere-highlight: color-mix(in srgb, var(--surface) 94%, var(--text-primary));
+	}
+
+	/* Capture the backdrop and content together in the viewport snapshot. */
+	main.scene,
+	main.scene .atmosphere {
+		view-transition-name: none;
+	}
+
+	/* A tap can leave :hover active across history navigation. */
+	.home-navigation a:hover:not(:focus-visible),
+	.interior header a:hover:not(:focus-visible) {
+		color: var(--text-secondary);
+	}
+
+	.home-navigation a:hover:not(:focus-visible)::before {
+		opacity: 0;
+	}
+}
