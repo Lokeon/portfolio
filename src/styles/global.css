@@ -1,0 +1,27 @@
+@import "./tokens.css";
+
+@font-face {
+	font-family: "Satoshi";
+	src: url("/fonts/Satoshi-Variable.woff2") format("woff2");
+	font-weight: 300 900;
+	font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	color-scheme: dark;
+	color: var(--text-primary);
+	background: var(--background);
+	font: 400 var(--size-body) / 1.5 var(--font-primary);
+}
+
+:focus-visible {
+	outline: 2px solid var(--text-primary);
+	outline-offset: 4px;
+}
