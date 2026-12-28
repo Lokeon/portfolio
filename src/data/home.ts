@@ -22,9 +22,15 @@ export const journey = {
 	href: "/my-journey/",
 } as const;
 
+export const build = {
+	label: "What I build",
+	href: "/what-i-build/",
+	transition: "projects",
+} as const;
+
 export const destinations: readonly Destination[] = [
 	{ ...expertise, position: "upper-left" },
 	{ ...journey, position: "upper-right" },
-	{ label: "What I build", href: "/what-i-build/", position: "lower-right" },
+	{ ...build, position: "lower-right" },
 	{ label: "Find me", href: "/find-me/", position: "lower-left" },
 ];

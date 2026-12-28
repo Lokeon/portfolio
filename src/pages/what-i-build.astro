@@ -1,0 +1,13 @@
+---
+import ProjectEntry from "../components/ProjectEntry.astro";
+import { build } from "../data/home";
+import { moreProjects, projects, subtitle } from "../data/projects";
+import InteriorLayout from "../layouts/InteriorLayout.astro";
+---
+
+<InteriorLayout destination={build} subtitle={subtitle}>
+	<ul class="projects">
+		{projects.map((project) => <li><ProjectEntry project={project} /></li>)}
+	</ul>
+	<a class="more-projects" href={moreProjects.href}>{moreProjects.label}</a>
+</InteriorLayout>

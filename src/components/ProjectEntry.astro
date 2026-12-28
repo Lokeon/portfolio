@@ -1,0 +1,26 @@
+---
+import type { Project } from "../data/projects";
+import "../styles/projects.css";
+
+interface Props {
+	project: Project;
+}
+
+const { name, period, status, description, focus, sourceUrl, liveUrl, image } = Astro.props.project;
+---
+
+<article class="project-entry">
+	<div>
+		<h2>{name}</h2>
+		<p class="project-meta">{period} · {status}</p>
+	</div>
+	<div>
+		{image && <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />}
+		<p>{description}</p>
+		<p class="project-focus">{focus.join(" · ")}</p>
+		<div class="project-links">
+			<a href={sourceUrl} aria-label={`View source for ${name} on GitHub`}>View source</a>
+			{liveUrl && <a href={liveUrl}>Visit {name}</a>}
+		</div>
+	</div>
+</article>
