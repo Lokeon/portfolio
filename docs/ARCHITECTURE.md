@@ -80,6 +80,18 @@ The homepage, /what-i-do/, /my-journey/, /what-i-build/ and /find-me/ are static
 
 InteriorLayout shares the atmosphere, wordmark, home link and introduction across interior pages. All pages load src/styles/transitions.css. Each implemented destination defines its transition key in src/data/home.ts. A shared name pairs the label span with the heading, excluding the link’s hit area. Separate snapshots move the decorative atmosphere behind the fading page content. Keep each transition name unique within its document. Browsers without cross-document transitions and visitors requesting reduced motion use ordinary page loads.
 
+### Small touch screens
+
+On coarse, non-hovering inputs below 40rem wide or 30rem tall, [small-touch.css](../src/styles/small-touch.css) keeps the named title transitions and lets the root snapshot crossfade the backdrop and content together. This avoids interpolating a full scrolling scene and a separately transformed background between documents. The query also covers phone landscape and can match narrow tablet windows.
+
+The grid minimum and fixed backdrop use the small viewport height so toolbar changes do not resize them. Existing `vh` spacing stays tied to the large viewport. The wider, shorter ellipse and brighter highlight retain the original opacity animation. Home and return links suppress lingering tap hover while preserving keyboard focus.
+
+Verify the production build on a physical iPhone 17 Pro Max in Safari, in portrait and landscape.
+
+- Compare the backdrop on home and all four destinations over a full 48-second drift cycle. Check for visible depth, clipped edges and readable text.
+- Scroll a long page to hide and reveal the toolbars. Use the return link, Back, Forward and swipe navigation. Check for jumps, flashes, doubled titles and lingering highlights. Browser-controlled gestures may use their own animation.
+- Repeat with Reduce Motion enabled. Check for a still backdrop and ordinary page loads. Verify visible keyboard focus and compare full-size iPad and desktop layouts with the previous build.
+
 ## Metadata and branding
 
 BaseLayout resolves canonical and social URLs against Astro.site. The homepage supplies its introduction description and InteriorLayout uses each page’s subtitle. Keep public asset paths and preview dimensions in src/data/site.ts. The SVG uses Satoshi outlines and the ICO contains 16px and 32px renders. Regenerate the static social PNG when the identity, role, motto or palette changes.

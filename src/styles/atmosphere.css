@@ -10,9 +10,9 @@
 	z-index: -1;
 	pointer-events: none;
 	background: radial-gradient(
-		ellipse 49% 46% at 45% 50%,
+		ellipse var(--atmosphere-shape, 49% 46% at 45% 50%),
 		transparent 20%,
-		var(--surface) 62%,
+		var(--atmosphere-highlight, var(--surface)) 62%,
 		transparent 96%
 	);
 	transform: rotate(-8deg);
