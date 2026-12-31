@@ -1,13 +1,13 @@
 # Deploying lokeon.me to Cloudflare Pages
 
-The repository builds a static site for `https://lokeon.me/`. Astro copies the sitemap, robots rules and HTTP header policy from `public/` into `dist/`. Cloudflare configuration and live verification are pending. Keep HSTS disabled for the first release.
+The repository builds a static site for `https://lokeon.me/`. Astro copies the sitemap, robots rules, vulnerability reporting details and HTTP header policy from `public/` into `dist/`. Cloudflare configuration and live verification are pending. Keep HSTS disabled for the first release.
 
 ## Before release
 
-Run the [validation steps](../README.md#validation) on the revision to release. Check that the build preserved all three files.
+Run the [validation steps](../README.md#validation) on the revision to release. Check that the build preserved all four files.
 
 ```sh
-for file in sitemap.xml robots.txt _headers
+for file in sitemap.xml robots.txt _headers .well-known/security.txt
 do
   cmp "public/$file" "dist/$file" || exit 1
 done
@@ -15,7 +15,11 @@ done
 
 Compare every sitemap location with the corresponding generated document’s canonical link and `og:url`. Each generated page should appear exactly once. Preserve the trailing slash on directory URLs. The sitemap is maintained by hand because the site has five fixed routes. Omit modification dates unless backed by reliable page history.
 
-Confirm the repository offers **Report a vulnerability** before relying on [private reporting](../SECURITY.md).
+## Vulnerability reporting
+
+[public/.well-known/security.txt](../public/.well-known/security.txt) tells researchers how to report vulnerabilities under [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116). It expires on **2027-12-01 at 00:00 UTC**. Before then, manually verify the contact and policy, update `Expires` to a UTC timestamp less than a year ahead, update this guide, rebuild and redeploy.
+
+Confirm that `security@lokeon.me` receives private reports and that the policy link opens the published policy. Confirm the repository offers **Report a vulnerability** before relying on [private reporting](../SECURITY.md).
 
 ## Cloudflare Pages configuration
 
@@ -54,6 +58,14 @@ Keep static delivery intact. Avoid features that inject scripts or override the 
   ```
 
 - [ ] Verify both files return 200 with appropriate text and XML content types. Confirm public crawling is allowed and the sitemap points only to HTTPS pages returning 200 directly, each with a matching canonical URL.
+- [ ] Verify that the following request returns HTTP 200 directly, with `Content-Type: text/plain; charset=utf-8` and the security headers defined in `public/_headers`. The comparison must pass without output.
+
+  ```sh
+  url=https://lokeon.me/.well-known/security.txt
+  curl -fsS -D - -o /dev/null "$url"
+  curl -fsS "$url" | cmp public/.well-known/security.txt -
+  ```
+
 - [ ] Confirm no unexpected HSTS header is present. Record the revision and results before marking production verified.
 
 ### Known Lighthouse SEO audit limitation

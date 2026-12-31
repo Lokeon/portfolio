@@ -8,11 +8,11 @@ deployments are outside the support window.
 
 ## Report a vulnerability
 
-If GitHub private vulnerability reporting is enabled, open this repository’s
-**Security → Advisories → Report a vulnerability** form. Include the affected
-URL or revision, impact and minimal steps to reproduce. Redact credentials
-and personal data.
+Report vulnerabilities privately in English or Spanish by email at
+[security@lokeon.me](mailto:security@lokeon.me) or, when GitHub private
+vulnerability reporting is enabled, through this repository’s
+**Security → Advisories → Report a vulnerability** form.
 
-If the form is unavailable, ask the maintainer to enable private reporting
-without disclosing the vulnerability. Keep details out of public issues,
+Include the affected URL or revision, impact and minimal steps to reproduce.
+Redact credentials and personal data. Keep details out of public issues,
 pull requests and discussions.
