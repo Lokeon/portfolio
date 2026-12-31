@@ -17,7 +17,7 @@ export const projects: readonly Project[] = [
 	{
 		name: "lokeon.me",
 		period: "2026 — Present",
-		status: "In development",
+		status: "Live",
 		description:
 			"A static-first personal website built around performance, accessibility and security-conscious engineering.",
 		focus: ["Astro", "TypeScript", "CSS"],

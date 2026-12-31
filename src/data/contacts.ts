@@ -1,10 +1,10 @@
 interface ContactLink {
 	name: string;
 	description: string;
-	href: `https://${string}`;
+	href: `https://${string}` | `mailto:${string}`;
 }
 
-export const subtitle = "My presence across the web.";
+export const subtitle = "Where to find me and get in touch.";
 
 export const contacts: readonly ContactLink[] = [
 	{
@@ -16,5 +16,10 @@ export const contacts: readonly ContactLink[] = [
 		name: "GitHub",
 		description: "Code, personal projects and experiments.",
 		href: "https://github.com/Lokeon",
+	},
+	{
+		name: "Email",
+		description: "kevin@lokeon.me",
+		href: "mailto:kevin@lokeon.me",
 	},
 ];
